@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using TMPro;
 using RadiationSim.Visuals;
 using RadiationSim.Interaction;
-using RadiationSim.Presets;
 
 namespace RadiationSim.UI
 {
@@ -11,7 +11,7 @@ namespace RadiationSim.UI
     {
         [Header("Глобальные ссылки")]
         public SimulationRunner Runner;
-        public ScenePresetManager PresetManager;
+        public SceneSwitcherUI SceneSwitcher;
         public DosimeterGridManager GridManager;
 
         [Header("Инфо-панель (Текст)")]
@@ -20,7 +20,6 @@ namespace RadiationSim.UI
         public TextMeshProUGUI TextParticles;
 
         [Header("Глобальное управление")]
-        public TMP_Dropdown DropdownScenes;
         public Button BtnPausePlay;
         public TextMeshProUGUI TxtPausePlay;
         public Slider SliderSpeed;
@@ -50,30 +49,55 @@ namespace RadiationSim.UI
         private float _fps;
         private RadiationBarrierView _selectedBarrier;
         private float _gpuTimeMs;
+        private readonly FrameTiming[] _frameTimings = new FrameTiming[1];
 
         private void Start()
         {
-            // Подписываемся на события (безопасно, даже если UI выключат)
+            // Автопоиск SceneSwitcherUI на этом же Canvas, если забыли перетащить в инспекторе
+            if (SceneSwitcher == null)
+                SceneSwitcher = GetComponentInChildren<SceneSwitcherUI>();
+
             ObjectSelectorAndDragger.OnObjectSelected += HandleObjectSelected;
 
-            // Настраиваем UI
-            BtnPausePlay.onClick.AddListener(TogglePause);
-            BtnRestart.onClick.AddListener(() => UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex));
+            if (BtnPausePlay != null) BtnPausePlay.onClick.AddListener(TogglePause);
+            if (BtnRestart != null) BtnRestart.onClick.AddListener(HandleRestart);
 
-            SliderSpeed.onValueChanged.AddListener(v => Runner.SimulationSpeed = v);
-            DropdownMode.onValueChanged.AddListener(v => Runner.Mode = (Core.EmitterMode)v);
-            SliderSpawnRate.onValueChanged.AddListener(v => Runner.SpawnRate = (int)v);
-            SliderIntensity.onValueChanged.AddListener(v => Runner.BaseIntensity = v);
+            if (SliderSpeed != null) SliderSpeed.onValueChanged.AddListener(v => { if (Runner != null) Runner.SimulationSpeed = v; });
+            if (DropdownMode != null) DropdownMode.onValueChanged.AddListener(v => { if (Runner != null) Runner.Mode = (Core.EmitterMode)v; });
+            if (SliderSpawnRate != null) SliderSpawnRate.onValueChanged.AddListener(v => { if (Runner != null) Runner.SpawnRate = (int)v; });
+            if (SliderIntensity != null) SliderIntensity.onValueChanged.AddListener(v => { if (Runner != null) Runner.BaseIntensity = v; });
 
-            DropdownScenes.onValueChanged.AddListener(v => PresetManager.LoadPreset(v));
+            // Подписки контекстной панели (один раз в Start, без накопления дублей)
+            if (SliderObjSize != null)
+                SliderObjSize.onValueChanged.AddListener(v =>
+                {
+                    if (_selectedBarrier != null)
+                        _selectedBarrier.transform.localScale = Vector3.one * v;
+                });
 
-            // Скрываем контекстную панель при старте
+            if (SliderDensity != null)
+                SliderDensity.onValueChanged.AddListener(v =>
+                {
+                    if (_selectedBarrier != null) _selectedBarrier.Density = v;
+                });
+
+            if (SliderMagnetStrength != null)
+                SliderMagnetStrength.onValueChanged.AddListener(v =>
+                {
+                    if (_selectedBarrier != null) _selectedBarrier.MagneticStrength = v;
+                });
+
+            if (SliderGasSlowdown != null)
+                SliderGasSlowdown.onValueChanged.AddListener(v =>
+                {
+                    if (_selectedBarrier != null) _selectedBarrier.SlowdownCoefficient = v;
+                });
+
             if (ContextPanelRoot != null) ContextPanelRoot.SetActive(false);
         }
 
         private void OnDestroy()
         {
-            // Отписываемся, чтобы не было утечек памяти
             ObjectSelectorAndDragger.OnObjectSelected -= HandleObjectSelected;
         }
 
@@ -82,16 +106,15 @@ namespace RadiationSim.UI
             if (Runner == null) return;
 
             // 1. FPS (сглаженный)
-            _fps = Mathf.Lerp(_fps, 1f / Time.unscaledDeltaTime, Time.unscaledDeltaTime * 5f);
+            if (Time.unscaledDeltaTime > 0f)
+                _fps = Mathf.Lerp(_fps, 1f / Time.unscaledDeltaTime, Time.unscaledDeltaTime * 5f);
+
             if (TextFps != null) TextFps.text = $"FPS: {Mathf.RoundToInt(_fps)}";
 
             // 2. CPU/GPU Время
             FrameTimingManager.CaptureFrameTimings();
-            var frameTimings = new FrameTiming[1];
-            if (FrameTimingManager.GetLatestTimings(1, frameTimings) > 0)
-            {
-                _gpuTimeMs = (float)frameTimings[0].gpuFrameTime;
-            }
+            if (FrameTimingManager.GetLatestTimings(1, _frameTimings) > 0)
+                _gpuTimeMs = (float)_frameTimings[0].gpuFrameTime;
 
             if (TextCpuGpu != null)
                 TextCpuGpu.text = $"CPU (Ядро): {Runner.StepTimeMs:F2} ms\nGPU: {_gpuTimeMs:F2} ms";
@@ -100,18 +123,30 @@ namespace RadiationSim.UI
             if (TextParticles != null)
                 TextParticles.text = $"Частиц: {Runner.ActiveParticles}";
 
-            // 4. Обновление состояния контекстной панели (если объект выделен)
-            if (_selectedBarrier != null)
-            {
-                // Синхронизируем слайдеры с текущим объектом
+            // 4. Синхронизация размера выделенного объекта
+            if (_selectedBarrier != null && SliderObjSize != null)
                 SliderObjSize.SetValueWithoutNotify(_selectedBarrier.transform.localScale.x);
-            }
         }
 
         private void TogglePause()
         {
+            if (Runner == null) return;
             Runner.IsPaused = !Runner.IsPaused;
-            TxtPausePlay.text = Runner.IsPaused ? "Play" : "Pause";
+            if (TxtPausePlay != null)
+                TxtPausePlay.text = Runner.IsPaused ? "Play" : "Pause";
+        }
+
+        private void HandleRestart()
+        {
+            if (SceneSwitcher != null)
+            {
+                SceneSwitcher.ReloadCurrentScene();
+            }
+            else
+            {
+                Time.timeScale = 1f;
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
         }
 
         private void HandleObjectSelected(InteractableView view)
@@ -125,31 +160,28 @@ namespace RadiationSim.UI
             }
 
             if (ContextPanelRoot != null) ContextPanelRoot.SetActive(true);
+            if (ContextTitle != null) ContextTitle.text = _selectedBarrier.gameObject.name;
 
-            // Настраиваем заголовок и скрываем все специфичные панели
-            ContextTitle.text = _selectedBarrier.gameObject.name;
-            PanelDensity.SetActive(false);
-            PanelMagnet.SetActive(false);
-            PanelGas.SetActive(false);
+            if (PanelDensity != null) PanelDensity.SetActive(false);
+            if (PanelMagnet != null) PanelMagnet.SetActive(false);
+            if (PanelGas != null) PanelGas.SetActive(false);
 
-            // Показываем нужную панель в зависимости от типа преграды
             var type = _selectedBarrier.GetBarrierType();
             switch (type)
             {
-                case Visuals.BarrierType.Attenuation:
-                    PanelDensity.SetActive(true);
-                    SliderDensity.SetValueWithoutNotify(_selectedBarrier.Density);
-                    SliderDensity.onValueChanged.AddListener(v => _selectedBarrier.Density = v);
+                case BarrierType.Attenuation:
+                    if (PanelDensity != null) PanelDensity.SetActive(true);
+                    if (SliderDensity != null) SliderDensity.SetValueWithoutNotify(_selectedBarrier.Density);
                     break;
-                case Visuals.BarrierType.Electromagnet:
-                    PanelMagnet.SetActive(true);
-                    SliderMagnetStrength.SetValueWithoutNotify(_selectedBarrier.MagneticStrength);
-                    SliderMagnetStrength.onValueChanged.AddListener(v => _selectedBarrier.MagneticStrength = v);
+
+                case BarrierType.Electromagnet:
+                    if (PanelMagnet != null) PanelMagnet.SetActive(true);
+                    if (SliderMagnetStrength != null) SliderMagnetStrength.SetValueWithoutNotify(_selectedBarrier.MagneticStrength);
                     break;
-                case Visuals.BarrierType.GasModerator:
-                    PanelGas.SetActive(true);
-                    SliderGasSlowdown.SetValueWithoutNotify(_selectedBarrier.SlowdownCoefficient);
-                    SliderGasSlowdown.onValueChanged.AddListener(v => _selectedBarrier.SlowdownCoefficient = v);
+
+                case BarrierType.GasModerator:
+                    if (PanelGas != null) PanelGas.SetActive(true);
+                    if (SliderGasSlowdown != null) SliderGasSlowdown.SetValueWithoutNotify(_selectedBarrier.SlowdownCoefficient);
                     break;
             }
         }

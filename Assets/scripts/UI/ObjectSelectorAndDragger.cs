@@ -1,6 +1,7 @@
 using UnityEngine;
 using RadiationSim.Visuals;
 using System;
+using UnityEngine.EventSystems;
 
 namespace RadiationSim.Interaction
 {
@@ -25,9 +26,12 @@ namespace RadiationSim.Interaction
 
         private void Update()
         {
+
             // 1. Выделение и начало перетаскивания
             if (Input.GetMouseButtonDown(0))
             {
+                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                    return;
                 Ray ray = _cam.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit, 1000f, DraggableLayers))
                 {

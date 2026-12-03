@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7752898167636483347
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6077867255614752030}
+  - component: {fileID: 9167616006424487838}
+  - component: {fileID: 2285201225118634293}
+  - component: {fileID: 3396602968095660810}
+  - component: {fileID: 7362854344470661773}
+  m_Layer: 0
+  m_Name: Gamemanager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6077867255614752030
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752898167636483347}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.876367, y: 3.4362907, z: 4.5422926}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9167616006424487838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752898167636483347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43ae2f27b1a9f284187be1d5785487b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TableHeightY: 0
+  RotationSpeed: 100
+  DraggableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &2285201225118634293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752898167636483347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc85dae1eb329f74c90012f28c1d2fbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SimulationSpeed: 1
+  IsPaused: 0
+  SpawnRate: 2000
+  Mode: 0
+  InitialSpeed: 8
+  BaseIntensity: 1
+  LogStatsToConsole: 1
+  LogIntervalSeconds: 5
+--- !u!114 &3396602968095660810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752898167636483347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0689cae68528bb64e8dbaa9e5cd23a28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ParticleMesh: {fileID: 289301614986012343, guid: 084d58ed9ad85ac4b8055a59a8bbfb78, type: 3}
+  ParticleMaterial: {fileID: 2100000, guid: 0a15c47b3fd40fb47b753c0f3b1172b6, type: 2}
+  MaxScale: 5.47
+  MinScale: 5.22
+--- !u!114 &7362854344470661773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752898167636483347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662af42e17c41e2419e5e2a7f4354051, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GridWidth: 3
+  GridDepth: 3
+  Spacing: 5
+  SphereRadius: 0.5
+  DosimeterPrefab: {fileID: 919132149155446097, guid: 2b0f9f21c0c3e5d408db850828240de6, type: 3}

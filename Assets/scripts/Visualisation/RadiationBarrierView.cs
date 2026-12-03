@@ -19,6 +19,7 @@ namespace RadiationSim.Visuals
     {
         public BarrierType GetBarrierType() => _type;
         public void SetBarrierType(BarrierType type) { _type = type; _lastType = type; }
+
         [Header("Тип преграды")]
         [SerializeField] private BarrierType _type = BarrierType.Opaque;
 
@@ -51,16 +52,15 @@ namespace RadiationSim.Visuals
 
         protected override void Start()
         {
-            _renderer = GetComponent<Renderer>();
+            _renderer = GetComponentInChildren<Renderer>();
             _mpb = new MaterialPropertyBlock();
             _lastType = _type;
 
-            base.Start(); // находит Runner и регистрирует объект в ядре
+              base.Start(); // находит Runner и регистрирует объект в ядре
         }
 
         protected override IRadiationInteractable CreateCoreObject()
         {
-            // Общие параметры трансформа
             Vector3 pos = transform.position;
             Quaternion rot = transform.rotation;
             Vector3 scl = transform.localScale;
@@ -145,7 +145,6 @@ namespace RadiationSim.Visuals
 
             if (CoreObject == null) return;
 
-            // Синхронизация специфичных параметров и визуал
             switch (CoreObject)
             {
                 case AttenuationBarrier ab:
@@ -198,7 +197,7 @@ namespace RadiationSim.Visuals
             if (_renderer == null || _mpb == null) return;
             _renderer.GetPropertyBlock(_mpb);
             _mpb.SetColor("_BaseColor", c);  // URP
-            // _mpb.SetColor("_Color", c);    // Built-in (раскомментировать при необходимости)
+            // _mpb.SetColor("_Color", c);    // Built-in
             _renderer.SetPropertyBlock(_mpb);
         }
 

@@ -5,6 +5,14 @@ namespace RadiationSim.Visuals
 {
     public abstract class InteractableView : MonoBehaviour
     {
+        [Header("Выделение (Quick Outline)")]
+        [SerializeField] private Color _outlineColor = new Color(1f, 0.55f, 0f, 1f);
+        [Range(0f, 10f)]
+        [SerializeField] private float _outlineWidth = 5f;
+        [SerializeField] private Outline.Mode _outlineMode = Outline.Mode.OutlineAll;
+
+        private Outline _outline;
+
         [Header("Настройки взаимодействия")]
         public bool IsEnabled = true;
 
@@ -30,6 +38,20 @@ namespace RadiationSim.Visuals
             SetHighlight(false);
         }
 
+        private void EnsureOutline()
+        {
+            if (_outline != null) return;
+
+            _outline = GetComponent<Outline>();
+            if (_outline == null)
+                _outline = gameObject.AddComponent<Outline>();
+
+            _outline.OutlineMode = _outlineMode;
+            _outline.OutlineColor = _outlineColor;
+            _outline.OutlineWidth = _outlineWidth;
+            _outline.enabled = false;
+        }
+
         protected virtual void OnDestroy()
         {
             if (Runner != null && CoreObject != null)
@@ -48,10 +70,18 @@ namespace RadiationSim.Visuals
         }
 
         // Включает/выключает обводку (например, при наведении мыши или выделении в UI)
-        public void SetHighlight(bool active)
+        public virtual void SetHighlight(bool isHighlighted)
         {
-            if (OutlineObject != null)
-                OutlineObject.SetActive(active);
+            EnsureOutline();
+
+            if (isHighlighted)
+            {
+                _outline.OutlineMode = _outlineMode;
+                _outline.OutlineColor = _outlineColor;
+                _outline.OutlineWidth = _outlineWidth;
+            }
+
+            _outline.enabled = isHighlighted;
         }
 
         // Абстрактный метод, который каждый наследник реализует по-своему
