@@ -10,6 +10,8 @@ namespace RadiationSim.Visuals
         public bool IsPaused = false;
 
         [Header("Излучатель (Главный)")]
+        [Tooltip("Пустой объект на кончике дула пушки. Если не задан — берется трансформ этого объекта.")]
+        public Transform MuzzlePoint;
         public int SpawnRate = 2000;
         public EmitterMode Mode = EmitterMode.Omnidirectional;
         public float InitialSpeed = 8f;
@@ -34,12 +36,14 @@ namespace RadiationSim.Visuals
 
         private void Awake()
         {
-            // Создаем ядро
             Core = new SimulationCore(seed: 42);
+
+            Transform origin = MuzzlePoint != null ? MuzzlePoint : transform;
 
             _primaryEmitter = new EmitterConfig
             {
-                Position = Vector3.zero,
+                Position = origin.position,
+                Direction = origin.forward,
                 Mode = Mode,
                 SpawnRate = SpawnRate,
                 InitialSpeed = InitialSpeed,
@@ -55,12 +59,15 @@ namespace RadiationSim.Visuals
         {
             if (Core == null) return;
 
-            // Синхронизируем параметры
             Core.SimulationSpeed = SimulationSpeed;
             Core.IsPaused = IsPaused;
 
             if (_primaryEmitter != null)
             {
+                Transform origin = MuzzlePoint != null ? MuzzlePoint : transform;
+                _primaryEmitter.Position = origin.position;
+                _primaryEmitter.Direction = origin.forward;
+
                 _primaryEmitter.SpawnRate = SpawnRate;
                 _primaryEmitter.Mode = Mode;
                 _primaryEmitter.InitialSpeed = InitialSpeed;
@@ -78,14 +85,12 @@ namespace RadiationSim.Visuals
             // --- Вывод статистики в консоль ---
             if (LogStatsToConsole)
             {
-                // Накапливаем данные (используем unscaledDeltaTime, чтобы лог работал даже на паузе)
                 _logTimer += Time.unscaledDeltaTime;
                 _accumulatedStepMs += StepTimeMs;
                 _stepCount++;
 
                 if (_logTimer >= LogIntervalSeconds)
                 {
-                    // Считаем среднее время шага ядра за интервал
                     float avgStepMs = _stepCount > 0 ? _accumulatedStepMs / _stepCount : 0f;
 
                     Debug.Log($"<color=cyan>[RadiationSim]</color> " +
@@ -93,7 +98,6 @@ namespace RadiationSim.Visuals
                               $"Ср. CPU (Ядро): <b>{avgStepMs:F2} ms</b> | " +
                               $"Текущий кадр: {StepTimeMs:F2} ms");
 
-                    // Сбрасываем таймеры
                     _logTimer = 0f;
                     _accumulatedStepMs = 0f;
                     _stepCount = 0;
@@ -101,20 +105,23 @@ namespace RadiationSim.Visuals
             }
         }
 
-        /// <summary>
-        /// Регистрирует преграду в ядре.
-        /// </summary>
         public void RegisterInteractable(IRadiationInteractable obj)
         {
             Core?.RegisterInteractable(obj);
         }
 
-        /// <summary>
-        /// Удаляет преграду из ядра.
-        /// </summary>
         public void UnregisterInteractable(IRadiationInteractable obj)
         {
             Core?.UnregisterInteractable(obj);
+        }
+
+        // Визуальная подсказка в редакторе: точка спавна и направление луча
+        private void OnDrawGizmos()
+        {
+            Transform origin = MuzzlePoint != null ? MuzzlePoint : transform;
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(origin.position, 0.1f);
+            Gizmos.DrawRay(origin.position, origin.forward * 1.5f);
         }
     }
 }

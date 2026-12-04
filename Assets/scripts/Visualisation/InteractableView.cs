@@ -16,15 +16,12 @@ namespace RadiationSim.Visuals
         [Header("Настройки взаимодействия")]
         public bool IsEnabled = true;
 
-        [Header("Outline")]
-        public GameObject OutlineObject; // Дочерний объект с материалом обводки
-
         protected SimulationRunner Runner;
         public IRadiationInteractable CoreObject { get; protected set; }
 
         protected virtual void Start()
         {
-            Runner = FindObjectOfType<SimulationRunner>();
+            Runner = FindAnyObjectByType<SimulationRunner>();
             if (Runner == null)
             {
                 Debug.LogError("SimulationRunner не найден на сцене!");

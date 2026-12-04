@@ -94,6 +94,18 @@ namespace RadiationSim.UI
                 });
 
             if (ContextPanelRoot != null) ContextPanelRoot.SetActive(false);
+
+            SyncUIWithSimulation();
+        }
+
+        private void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
         private void OnDestroy()
@@ -184,6 +196,52 @@ namespace RadiationSim.UI
                     if (SliderGasSlowdown != null) SliderGasSlowdown.SetValueWithoutNotify(_selectedBarrier.SlowdownCoefficient);
                     break;
             }
+        }
+        private void SyncUIWithSimulation()
+        {
+            if (Runner != null)
+            {
+                if (SliderSpeed != null)
+                    SliderSpeed.SetValueWithoutNotify(Runner.SimulationSpeed);
+
+                if (SliderIntensity != null)
+                    SliderIntensity.SetValueWithoutNotify(Runner.BaseIntensity);
+
+                if (SliderSpawnRate != null)
+                    SliderSpawnRate.SetValueWithoutNotify(Runner.SpawnRate);
+
+                if (DropdownMode != null)
+                {
+                    DropdownMode.SetValueWithoutNotify((int)Runner.Mode);
+                    DropdownMode.RefreshShownValue();
+                }
+
+                if (TxtPausePlay != null)
+                    TxtPausePlay.text = Runner.IsPaused ? "Play" : "Pause";
+            }
+
+            if (GridManager != null)
+            {
+                if (SliderGridSize != null)
+                    SliderGridSize.SetValueWithoutNotify(GridManager.GridWidth);
+                if (SliderGridSpacing != null)
+                    SliderGridSpacing.SetValueWithoutNotify(GridManager.Spacing);
+            }
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+               if (Runner == null)
+                Runner = FindFirstObjectByType<SimulationRunner>();
+
+            if (GridManager == null)
+                GridManager = FindFirstObjectByType<DosimeterGridManager>();
+
+            _selectedBarrier = null;
+            if (ContextPanelRoot != null)
+                ContextPanelRoot.SetActive(false);
+
+            SyncUIWithSimulation();
         }
     }
 }
