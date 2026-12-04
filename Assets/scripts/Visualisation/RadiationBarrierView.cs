@@ -31,7 +31,8 @@ namespace RadiationSim.Visuals
         [Range(0.1f, 10f)] public float SlowdownCoefficient = 2f;
 
         [Header("Параметры: Электромагнит")]
-        public float MagneticStrength = 10f;
+        public float MagneticRadius = 3f;
+        public float MagneticStrength = 15f;
         public Vector3 MagneticAxis = Vector3.up;
 
         [Header("Параметры: Дозиметр")]
@@ -50,13 +51,16 @@ namespace RadiationSim.Visuals
         private MaterialPropertyBlock _mpb;
         private bool _rodWarned = false;
 
+        [SerializeField] private Renderer _colorTargetRenderer;
+
         protected override void Start()
         {
-            _renderer = GetComponentInChildren<Renderer>();
-            _mpb = new MaterialPropertyBlock();
+            _renderer = _colorTargetRenderer != null
+                ? _colorTargetRenderer
+                : GetComponentInChildren<Renderer>(); _mpb = new MaterialPropertyBlock();
             _lastType = _type;
 
-              base.Start(); // находит Runner и регистрирует объект в ядре
+            base.Start(); // находит Runner и регистрирует объект в ядре
         }
 
         protected override IRadiationInteractable CreateCoreObject()
@@ -157,6 +161,7 @@ namespace RadiationSim.Visuals
                     break;
 
                 case Electromagnet em:
+                    em.Scale = Vector3.one * (MagneticRadius * 2f);
                     em.MagneticStrength = MagneticStrength;
                     em.MagneticAxis = MagneticAxis;
                     break;
@@ -206,7 +211,8 @@ namespace RadiationSim.Visuals
             if (_type == BarrierType.Electromagnet)
             {
                 Gizmos.color = Color.yellow;
-                Gizmos.DrawWireSphere(transform.position, transform.localScale.x * 0.5f);
+                Vector3 center = CoreObject != null ? CoreObject.Position : transform.position;
+                Gizmos.DrawWireSphere(center, MagneticRadius);
             }
         }
     }

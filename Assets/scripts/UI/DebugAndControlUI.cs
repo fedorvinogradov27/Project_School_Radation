@@ -96,6 +96,29 @@ namespace RadiationSim.UI
             if (ContextPanelRoot != null) ContextPanelRoot.SetActive(false);
 
             SyncUIWithSimulation();
+            if (SliderGridSize != null)
+                SliderGridSize.onValueChanged.AddListener(v =>
+                {
+                    if (GridManager != null)
+                    {
+                        GridManager.GridWidth = (int)v;
+                        GridManager.GridDepth = (int)v; // Меняем сразу и ширину, и глубину
+                        GridManager.RebuildGrid();      // Принудительно перестраиваем
+                    }
+                });
+
+            if (SliderGridSpacing != null)
+                SliderGridSpacing.onValueChanged.AddListener(v =>
+                {
+                    if (GridManager != null)
+                    {
+                        GridManager.Spacing = v;
+                        GridManager.RebuildGrid();
+                    }
+                });
+
+            if (ContextPanelRoot != null) ContextPanelRoot.SetActive(false);
+
         }
 
         private void OnEnable()

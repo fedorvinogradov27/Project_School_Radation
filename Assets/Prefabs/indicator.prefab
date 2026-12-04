@@ -90,10 +90,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7606538633565902019}
-    - targetCorrespondingSourceObject: {fileID: 5804607572114735128, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1690205044517256178}
   m_SourcePrefab: {fileID: 100100000, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
+--- !u!23 &538260798996568887 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -6470949143642025903, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
+  m_PrefabInstance: {fileID: 2398970895103953766}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3281913018327316023 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
@@ -115,11 +117,11 @@ MonoBehaviour:
   _outlineWidth: 1
   _outlineMode: 0
   IsEnabled: 1
-  OutlineObject: {fileID: 0}
-  _type: 1
+  _type: 5
   Density: 0.1
   MinIntensity: 0
   SlowdownCoefficient: 1
+  MagneticRadius: 3
   MagneticStrength: 10
   MagneticAxis: {x: 0, y: 1, z: 0}
   DosimeterMaxDose: 100
@@ -128,6 +130,7 @@ MonoBehaviour:
   RodCriticalDose: 50
   RodHasDecay: 0
   RodDecaySpeed: 1
+  _colorTargetRenderer: {fileID: 538260798996568887}
 --- !u!65 &7606538633565902019
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -147,39 +150,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.07938486, y: 0.07938492, z: 0.0335145}
-  m_Center: {x: 0.000000011175871, y: 0, z: 0.008640528}
---- !u!1 &8197888897865026430 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5804607572114735128, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
-  m_PrefabInstance: {fileID: 2398970895103953766}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1690205044517256178
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8197888897865026430}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b81b8a2441600b4abb94a58745dc726, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _outlineColor: {r: 1, g: 0.55, b: 0, a: 1}
-  _outlineWidth: 5
-  _outlineMode: 0
-  IsEnabled: 1
-  OutlineObject: {fileID: 0}
-  _type: 5
-  Density: 1.5
-  MinIntensity: 0.05
-  SlowdownCoefficient: 2
-  MagneticStrength: 10
-  MagneticAxis: {x: 0, y: 1, z: 0}
-  DosimeterMaxDose: 100
-  DosimeterHasDecay: 1
-  DosimeterDecaySpeed: 1
-  RodCriticalDose: 50
-  RodHasDecay: 0
-  RodDecaySpeed: 1
+  m_Size: {x: 0.07938486, y: 0.07938492, z: 0.15}
+  m_Center: {x: 0.000000011175871, y: 0, z: 0.06}

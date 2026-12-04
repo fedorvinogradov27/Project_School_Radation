@@ -11,6 +11,8 @@ namespace RadiationSim.Visuals
         [SerializeField] private float _outlineWidth = 5f;
         [SerializeField] private Outline.Mode _outlineMode = Outline.Mode.OutlineAll;
 
+        private Collider _collider;
+
         private Outline _outline;
 
         [Header("Настройки взаимодействия")]
@@ -21,6 +23,8 @@ namespace RadiationSim.Visuals
 
         protected virtual void Start()
         {
+            _collider = GetComponent<Collider>();
+
             Runner = FindAnyObjectByType<SimulationRunner>();
             if (Runner == null)
             {
@@ -28,8 +32,8 @@ namespace RadiationSim.Visuals
                 return;
             }
 
-            // Создаем объект в ядре (реализуется в наследниках)
             CoreObject = CreateCoreObject();
+            SyncTransformToCore();
             Runner.RegisterInteractable(CoreObject);
 
             SetHighlight(false);
@@ -57,13 +61,37 @@ namespace RadiationSim.Visuals
 
         protected virtual void Update()
         {
+            SyncTransformToCore();
+        }
+
+        protected void SyncTransformToCore()
+        {
             if (CoreObject == null) return;
 
-            // Синхронизируем трансформ из Unity в Ядро каждый кадр
-            CoreObject.Position = transform.position;
             CoreObject.Rotation = transform.rotation;
-            CoreObject.Scale = transform.localScale;
             CoreObject.IsEnabled = IsEnabled;
+
+            if (_collider is BoxCollider box)
+            {
+                CoreObject.Position = transform.TransformPoint(box.center);
+                Vector3 lossy = transform.lossyScale;
+                CoreObject.Scale = new Vector3(
+                    Mathf.Abs(box.size.x * lossy.x),
+                    Mathf.Abs(box.size.y * lossy.y),
+                    Mathf.Abs(box.size.z * lossy.z));
+            }
+            else if (_collider is SphereCollider sphere)
+            {
+                CoreObject.Position = transform.TransformPoint(sphere.center);
+                Vector3 lossy = transform.lossyScale;
+                float maxAxis = Mathf.Max(Mathf.Abs(lossy.x), Mathf.Max(Mathf.Abs(lossy.y), Mathf.Abs(lossy.z)));
+                CoreObject.Scale = Vector3.one * (sphere.radius * 2f * maxAxis);
+            }
+            else
+            {
+                CoreObject.Position = transform.position;
+                CoreObject.Scale = transform.localScale;
+            }
         }
 
         // Включает/выключает обводку (например, при наведении мыши или выделении в UI)

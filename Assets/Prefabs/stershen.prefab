@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4672724437369921082
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4184898467402974911}
+  m_Layer: 0
+  m_Name: SpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4184898467402974911
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4672724437369921082}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7061092, y: -0.0056196316, z: -0.0065260865, w: 0.7080506}
+  m_LocalPosition: {x: 0.001, y: 0.001, z: 0.406}
+  m_LocalScale: {x: 1.0000001, y: 0.99999976, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6513962329416228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6767933068769245675
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66,11 +97,14 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 241039a000f4f474f80fae17819af9d1, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ec5eabd72a778f4896cf9e533ffc7b7, type: 3}
       propertyPath: m_Name
-      value: magnit
+      value: stershen
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0ec5eabd72a778f4896cf9e533ffc7b7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4184898467402974911}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0ec5eabd72a778f4896cf9e533ffc7b7, type: 3}
       insertIndex: -1
@@ -100,11 +134,11 @@ MonoBehaviour:
   _outlineWidth: 1
   _outlineMode: 0
   IsEnabled: 1
-  OutlineObject: {fileID: 0}
   _type: 4
   Density: 1.5
   MinIntensity: 0.05
   SlowdownCoefficient: 2
+  MagneticRadius: 3
   MagneticStrength: 10
   MagneticAxis: {x: 0, y: 1, z: 0}
   DosimeterMaxDose: 100
@@ -134,3 +168,8 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4, y: 0.4, z: 0.58073485}
   m_Center: {x: 0, y: 0, z: 0.26036745}
+--- !u!4 &6513962329416228352 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0ec5eabd72a778f4896cf9e533ffc7b7, type: 3}
+  m_PrefabInstance: {fileID: 6767933068769245675}
+  m_PrefabAsset: {fileID: 0}
