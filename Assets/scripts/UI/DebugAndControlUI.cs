@@ -67,6 +67,10 @@ namespace RadiationSim.UI
             if (SliderSpawnRate != null) SliderSpawnRate.onValueChanged.AddListener(v => { if (Runner != null) Runner.SpawnRate = (int)v; });
             if (SliderIntensity != null) SliderIntensity.onValueChanged.AddListener(v => { if (Runner != null) Runner.BaseIntensity = v; });
 
+            // ƒŒ¡¿¬À≈Õ¿ œŒƒœ»— ¿ ƒÀﬂ ”√À¿  ŒÕ”—¿
+            if (SliderConeAngle != null)
+                SliderConeAngle.onValueChanged.AddListener(v => { if (Runner != null) Runner.ConeAngle = v; });
+
             // œÓ‰ÔËÒÍË ÍÓÌÚÂÍÒÚÌÓÈ Ô‡ÌÂÎË (Ó‰ËÌ ‡Á ‚ Start, ·ÂÁ Ì‡ÍÓÔÎÂÌËˇ ‰Û·ÎÂÈ)
             if (SliderObjSize != null)
                 SliderObjSize.onValueChanged.AddListener(v =>
@@ -96,6 +100,7 @@ namespace RadiationSim.UI
             if (ContextPanelRoot != null) ContextPanelRoot.SetActive(false);
 
             SyncUIWithSimulation();
+
             if (SliderGridSize != null)
                 SliderGridSize.onValueChanged.AddListener(v =>
                 {
@@ -118,7 +123,6 @@ namespace RadiationSim.UI
                 });
 
             if (ContextPanelRoot != null) ContextPanelRoot.SetActive(false);
-
         }
 
         private void OnEnable()
@@ -220,6 +224,7 @@ namespace RadiationSim.UI
                     break;
             }
         }
+
         private void SyncUIWithSimulation()
         {
             if (Runner != null)
@@ -232,6 +237,10 @@ namespace RadiationSim.UI
 
                 if (SliderSpawnRate != null)
                     SliderSpawnRate.SetValueWithoutNotify(Runner.SpawnRate);
+
+                // ƒŒ¡¿¬À≈Õ¿ —»Õ’–ŒÕ»«¿÷»ﬂ ”√À¿
+                if (SliderConeAngle != null)
+                    SliderConeAngle.SetValueWithoutNotify(Runner.ConeAngle);
 
                 if (DropdownMode != null)
                 {
@@ -254,7 +263,7 @@ namespace RadiationSim.UI
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-               if (Runner == null)
+            if (Runner == null)
                 Runner = FindFirstObjectByType<SimulationRunner>();
 
             if (GridManager == null)

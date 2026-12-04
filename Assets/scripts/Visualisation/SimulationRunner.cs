@@ -16,6 +16,11 @@ namespace RadiationSim.Visuals
         public EmitterMode Mode = EmitterMode.Omnidirectional;
         public float InitialSpeed = 8f;
         public float BaseIntensity = 1f;
+        public float MinLifetime = 1f;
+        public float MaxLifetime = 3f;
+
+        [Tooltip("Угол конуса в градусах (используется только в режиме Cone)")]
+        public float ConeAngle = 45f; // <--- ДОБАВЛЕНО ПОЛЕ
 
         [Header("Отладка (Статистика)")]
         public bool LogStatsToConsole = true;
@@ -47,9 +52,10 @@ namespace RadiationSim.Visuals
                 Mode = Mode,
                 SpawnRate = SpawnRate,
                 InitialSpeed = InitialSpeed,
-                MinLifetime = 2f,
-                MaxLifetime = 4f,
-                BaseIntensity = BaseIntensity
+                MinLifetime = MinLifetime,
+                MaxLifetime = Mathf.Max(MinLifetime, MaxLifetime),  
+                BaseIntensity = BaseIntensity,
+                ConeAngleDegrees = ConeAngle // <--- ДОБАВЛЕНО
             };
 
             Core.SetPrimaryEmitter(_primaryEmitter);
@@ -70,8 +76,11 @@ namespace RadiationSim.Visuals
 
                 _primaryEmitter.SpawnRate = SpawnRate;
                 _primaryEmitter.Mode = Mode;
+                _primaryEmitter.MinLifetime = MinLifetime;
+                _primaryEmitter.MaxLifetime = Mathf.Max(MinLifetime, MaxLifetime);
                 _primaryEmitter.InitialSpeed = InitialSpeed;
                 _primaryEmitter.BaseIntensity = BaseIntensity;
+                _primaryEmitter.ConeAngleDegrees = ConeAngle; // <--- СИНХРОНИЗАЦИЯ
             }
 
             // Замеряем время выполнения шага симуляции (CPU ms)

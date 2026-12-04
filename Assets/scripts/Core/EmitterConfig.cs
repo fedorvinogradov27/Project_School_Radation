@@ -22,7 +22,7 @@ namespace RadiationSim.Core
         public float SpawnRate = 100f; // частиц в секунду
         public float InitialSpeed = 10f;
         public float MinLifetime = 1f;
-        public float MaxLifetime = 3f;
+        public float MaxLifetime = 8f;
         public float BaseIntensity = 1f;
 
         /// <summary>Дробный аккумулятор спавна. Управляется только SimulationCore.</summary>

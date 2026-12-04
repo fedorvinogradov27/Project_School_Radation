@@ -59,7 +59,7 @@ namespace RadiationSim.Visuals
                     // Просто создаем префаб. Всю работу с ядром и покраску сделает RadiationBarrierView!
                     GameObject go = Instantiate(DosimeterPrefab, pos, Quaternion.identity, transform);
                     go.transform.rotation = Quaternion.Euler(270f, 0f, 0f);
-                    go.transform.localScale = Vector3.one * (SphereRadius * 2f);
+
 
                     _spawnedObjects.Add(go);
                 }

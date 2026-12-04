@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -89,7 +89,7 @@ PrefabInstance:
       addedObject: {fileID: 2721115861616846349}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7606538633565902019}
+      addedObject: {fileID: 4174906214707959317}
   m_SourcePrefab: {fileID: 100100000, guid: c8212eb415bb43447bdf9bd72b1962c9, type: 3}
 --- !u!23 &538260798996568887 stripped
 MeshRenderer:
@@ -113,6 +113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b81b8a2441600b4abb94a58745dc726, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _physicsCollider: {fileID: 0}
   _outlineColor: {r: 1, g: 0.55, b: 0, a: 1}
   _outlineWidth: 1
   _outlineMode: 0
@@ -124,15 +125,15 @@ MonoBehaviour:
   MagneticRadius: 3
   MagneticStrength: 10
   MagneticAxis: {x: 0, y: 1, z: 0}
-  DosimeterMaxDose: 100
+  DosimeterMaxDose: 50
   DosimeterHasDecay: 1
-  DosimeterDecaySpeed: 1
+  DosimeterDecaySpeed: 0.5
   RodCriticalDose: 50
   RodHasDecay: 0
   RodDecaySpeed: 1
   _colorTargetRenderer: {fileID: 538260798996568887}
---- !u!65 &7606538633565902019
-BoxCollider:
+--- !u!135 &4174906214707959317
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -150,5 +151,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.07938486, y: 0.07938492, z: 0.15}
-  m_Center: {x: 0.000000011175871, y: 0, z: 0.06}
+  m_Radius: 0.09
+  m_Center: {x: 0.00000001117587, y: 0, z: 0.09}

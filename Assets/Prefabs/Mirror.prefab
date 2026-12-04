@@ -128,7 +128,7 @@ PrefabInstance:
       addedObject: {fileID: 7389004193298011666}
     - targetCorrespondingSourceObject: {fileID: 8040268128740407273, guid: 538563b6cd66bc7468cc84a36fb0b741, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6641288429485574659}
+      addedObject: {fileID: 8959196214781694384}
   m_SourcePrefab: {fileID: 100100000, guid: 538563b6cd66bc7468cc84a36fb0b741, type: 3}
 --- !u!1 &4126093428257097747 stripped
 GameObject:
@@ -168,14 +168,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b81b8a2441600b4abb94a58745dc726, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _physicsCollider: {fileID: 8959196214781694384}
   _outlineColor: {r: 1, g: 0.55, b: 0, a: 1}
   _outlineWidth: 1
   _outlineMode: 0
   IsEnabled: 1
-  _type: 1
+  _type: 2
   Density: 0.1
   MinIntensity: 0
   SlowdownCoefficient: 2
+  MagneticRadius: 3
   MagneticStrength: 10
   MagneticAxis: {x: 0, y: 1, z: 0}
   DosimeterMaxDose: 100
@@ -184,36 +186,30 @@ MonoBehaviour:
   RodCriticalDose: 50
   RodHasDecay: 0
   RodDecaySpeed: 1
+  _colorTargetRenderer: {fileID: 0}
 --- !u!1 &6491789942802137771 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8040268128740407273, guid: 538563b6cd66bc7468cc84a36fb0b741, type: 3}
   m_PrefabInstance: {fileID: 3856134395355968834}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6641288429485574659
-MonoBehaviour:
+--- !u!65 &8959196214781694384
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6491789942802137771}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b81b8a2441600b4abb94a58745dc726, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _outlineColor: {r: 1, g: 0.55, b: 0, a: 1}
-  _outlineWidth: 5
-  _outlineMode: 0
-  IsEnabled: 1
-  _type: 2
-  Density: 1.5
-  MinIntensity: 0.05
-  SlowdownCoefficient: 2
-  MagneticStrength: 10
-  MagneticAxis: {x: 0, y: 1, z: 0}
-  DosimeterMaxDose: 100
-  DosimeterHasDecay: 1
-  DosimeterDecaySpeed: 1
-  RodCriticalDose: 50
-  RodHasDecay: 0
-  RodDecaySpeed: 1
+  serializedVersion: 3
+  m_Size: {x: 0.17000008, y: 0.2300001, z: 0.030436203}
+  m_Center: {x: -0.000000119154606, y: 0.000000029802337, z: 0.0027180763}

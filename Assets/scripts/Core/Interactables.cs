@@ -138,10 +138,12 @@ namespace RadiationSim.Core
 
         public override bool ApplyEffect(ref RadiationParticle particle, Vector3 hitPoint, Vector3 collisionNormal, float penetrationDepth, float dt)
         {
-            AccumulatedDose += particle.Intensity * 10f; // Коэффициент накопления
+            // Домножаем на dt, так как частица находится внутри сферы несколько кадров подряд
+            AccumulatedDose += particle.Intensity * 50f * dt;
             AccumulatedDose = Mathf.Min(AccumulatedDose, MaxDose);
-            return true; // Дозиметр поглощает частицу
+            return false; // Пропускаем частицу дальше
         }
+
 
         public void UpdateDecay(float dt)
         {
@@ -150,7 +152,6 @@ namespace RadiationSim.Core
         }
     }
 
-    // 7. Графитовый стержень (Вторичный излучатель)
     // 7. Графитовый стержень (Вторичный излучатель)
     public class SecondaryEmitterRod : RadiationInteractableBase
     {
@@ -162,6 +163,7 @@ namespace RadiationSim.Core
         public float DecaySpeed { get; set; } = 1f;
 
         private SimulationCore _core;
+        private EmitterConfig _secondaryEmitter; // <-- сохраняем ссылку на излучатель
 
         public void Initialize(SimulationCore core) => _core = core;
 
@@ -174,8 +176,7 @@ namespace RadiationSim.Core
 
         public override bool ApplyEffect(ref RadiationParticle particle, Vector3 hitPoint, Vector3 collisionNormal, float penetrationDepth, float dt)
         {
-            // ХАК: Если частица родилась внутри этого стержня, мы её НЕ поглощаем, 
-            // а позволяем ей вылететь наружу.
+            // Если частица родилась внутри этого стержня, не поглощаем её
             if (Vector3.Distance(particle.SourcePosition, Position) < 0.1f)
             {
                 return false;
@@ -189,26 +190,33 @@ namespace RadiationSim.Core
                     IsCritical = true;
                     if (_core != null)
                     {
-                        var newEmitter = new EmitterConfig
+                        _secondaryEmitter = new EmitterConfig
                         {
                             Position = Position,
                             Mode = EmitterMode.Omnidirectional,
-                            SpawnRate = 500f, // Сделал спавн побольше, чтобы вы точно это заметили
+                            SpawnRate = 500f,
                             InitialSpeed = 5f,
                             MinLifetime = 1f,
                             MaxLifetime = 3f,
                             BaseIntensity = 0.8f
                         };
-                        _core.AddSecondaryEmitter(newEmitter);
+                        _core.AddSecondaryEmitter(_secondaryEmitter);
                         Debug.Log("Стержень создал излучатель!");
                     }
                 }
             }
-            return true; // Поглощаем только "чужие" частицы
+            return true;
         }
 
         public void UpdateDecay(float dt)
         {
+            // Двигаем точку спавна вслед за стержнем
+            if (_secondaryEmitter != null)
+            {
+                _secondaryEmitter.Position = Position;
+                _secondaryEmitter.SpawnRate = IsEnabled ? 500f : 0f;
+            }
+
             if (HasDecay && !IsCritical && AccumulatedDose > 0f)
                 AccumulatedDose = Mathf.Max(0f, AccumulatedDose - DecaySpeed * dt);
         }
