@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 6e509db5c0a89d246aa8689ac3670d23, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -815,6 +815,10 @@ PrefabInstance:
       propertyPath: MagneticStrength
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 850893710547015903, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
+      propertyPath: SlowdownCoefficient
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7125750482907050123, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.014
@@ -1084,7 +1088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2317179871545914875, guid: 4a47996afeb9a704db1bc10a13df3556, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.04
+      value: 0.01623346
       objectReference: {fileID: 0}
     - target: {fileID: 2317179871545914875, guid: 4a47996afeb9a704db1bc10a13df3556, type: 3}
       propertyPath: m_LocalPosition.z
