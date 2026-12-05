@@ -24,6 +24,9 @@ namespace RadiationSim.UI
         public TextMeshProUGUI TxtPausePlay;
         public Slider SliderSpeed;
         public Button BtnRestart;
+        public Image ImgPausePlay;      
+        public Sprite SpritePlay;       
+        public Sprite SpritePause;
 
         [Header("Настройки излучателя")]
         public TMP_Dropdown DropdownMode;
@@ -171,8 +174,10 @@ namespace RadiationSim.UI
         {
             if (Runner == null) return;
             Runner.IsPaused = !Runner.IsPaused;
-            if (TxtPausePlay != null)
-                TxtPausePlay.text = Runner.IsPaused ? "Play" : "Pause";
+            if (ImgPausePlay != null)
+            {
+                ImgPausePlay.sprite = Runner.IsPaused ? SpritePlay : SpritePause;
+            }
         }
 
         private void HandleRestart()
@@ -250,6 +255,9 @@ namespace RadiationSim.UI
 
                 if (TxtPausePlay != null)
                     TxtPausePlay.text = Runner.IsPaused ? "Play" : "Pause";
+                if (ImgPausePlay != null && SpritePlay != null && SpritePause != null)
+                    ImgPausePlay.sprite = Runner.IsPaused ? SpritePlay : SpritePause;
+
             }
 
             if (GridManager != null)
