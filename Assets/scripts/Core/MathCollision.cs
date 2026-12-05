@@ -4,12 +4,8 @@ namespace RadiationSim.Core
 {
     public static class MathCollision
     {
-        /// <summary>
-        /// Пересечение отрезка и сферы.
-        /// </summary>
         public static bool IntersectSphere(Vector3 start, Vector3 end, Vector3 center, float radius, out Vector3 hitPoint, out Vector3 normal)
         {
-            // Инициализируем out-параметры, чтобы компилятор не ругался
             hitPoint = Vector3.zero;
             normal = Vector3.zero;
 
@@ -19,14 +15,13 @@ namespace RadiationSim.Core
             float b = 2f * Vector3.Dot(m, d);
             float c = Vector3.Dot(m, m) - radius * radius;
 
-            // Если старт внутри сферы
             if (c < 0f)
             {
                 hitPoint = start;
                 normal = (start - center).normalized;
                 return true;
             }
-            if (a < 1e-6f) return false; // Нет движения и снаружи
+            if (a < 1e-6f) return false; 
 
             float discriminant = b * b - 4f * a * c;
             if (discriminant < 0f) return false;
@@ -41,17 +36,12 @@ namespace RadiationSim.Core
             return false;
         }
 
-        /// <summary>
-        /// Пересечение отрезка и OBB (повернутого параллелепипеда).
-        /// Возвращает точку входа и нормаль грани.
-        /// </summary>
+
         public static bool IntersectOBB(Vector3 start, Vector3 end, Vector3 center, Vector3 halfExtents, Quaternion rotation, out Vector3 hitPoint, out Vector3 normal)
         {
-            // Инициализируем out-параметры
             hitPoint = Vector3.zero;
             normal = Vector3.zero;
 
-            // Переводим отрезок в локальное пространство OBB
             Quaternion invRot = Quaternion.Inverse(rotation);
             Vector3 localStart = invRot * (start - center);
             Vector3 localEnd = invRot * (end - center);
@@ -61,7 +51,6 @@ namespace RadiationSim.Core
             float tmax = 1f;
             Vector3 localNormal = Vector3.zero;
 
-            // Метод слэбов (Slab method) для AABB в локальном пространстве
             for (int i = 0; i < 3; i++)
             {
                 float halfExt = i == 0 ? halfExtents.x : (i == 1 ? halfExtents.y : halfExtents.z);
@@ -70,7 +59,7 @@ namespace RadiationSim.Core
 
                 if (Mathf.Abs(d) < 1e-6f)
                 {
-                    if (s < -halfExt || s > halfExt) return false; // Параллельно и снаружи
+                    if (s < -halfExt || s > halfExt) return false; 
                 }
                 else
                 {
@@ -83,14 +72,13 @@ namespace RadiationSim.Core
                     {
                         tmin = t1;
                         localNormal = Vector3.zero;
-                        localNormal[i] = (d < 0f) ? 1f : -1f; // Нормаль смотрит наружу
+                        localNormal[i] = (d < 0f) ? 1f : -1f; 
                     }
                     tmax = Mathf.Min(tmax, t2);
                     if (tmin > tmax) return false;
                 }
             }
 
-            // Если старт внутри OBB
             if (tmin == 0f && localNormal == Vector3.zero)
             {
                 float minDist = float.MaxValue;

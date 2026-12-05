@@ -9,10 +9,6 @@ namespace RadiationSim.Core
         Beam
     }
 
-    /// <summary>
-    ///  онфигураци€ излучател€. Ёто данные Ч SimulationCore не хранит их у себ€ копией,
-    /// а работает с переданным экземпл€ром.
-    /// </summary>
     public class EmitterConfig
     {
         public Vector3 Position;
@@ -25,7 +21,6 @@ namespace RadiationSim.Core
         public float MaxLifetime = 8f;
         public float BaseIntensity = 1f;
 
-        /// <summary>ƒробный аккумул€тор спавна. ”правл€етс€ только SimulationCore.</summary>
         internal float SpawnAccumulator;
     }
 }
