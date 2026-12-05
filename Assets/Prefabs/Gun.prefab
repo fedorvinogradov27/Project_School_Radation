@@ -101,7 +101,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 241039a000f4f474f80fae17819af9d1, type: 2}
     - target: {fileID: 919132149155446097, guid: cd172e7485f224646ba1751c0cecf1d1, type: 3}
       propertyPath: m_Name
-      value: camera
+      value: Gun
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -134,6 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b81b8a2441600b4abb94a58745dc726, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _physicsCollider: {fileID: 0}
   _outlineColor: {r: 1, g: 0.55, b: 0, a: 1}
   _outlineWidth: 5
   _outlineMode: 0
@@ -141,7 +142,7 @@ MonoBehaviour:
   _type: 1
   Density: 0.1
   MinIntensity: 0
-  SlowdownCoefficient: 2
+  SlowdownCoefficient: 5
   MagneticRadius: 3
   MagneticStrength: 10
   MagneticAxis: {x: 0, y: 1, z: 0}

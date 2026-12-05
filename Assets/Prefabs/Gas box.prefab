@@ -112,7 +112,7 @@ MonoBehaviour:
   _type: 3
   Density: 1.5
   MinIntensity: 0.05
-  SlowdownCoefficient: 2
+  SlowdownCoefficient: 5
   MagneticRadius: 3
   MagneticStrength: 15
   MagneticAxis: {x: 0, y: 1, z: 0}
