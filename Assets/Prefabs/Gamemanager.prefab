@@ -71,6 +71,8 @@ MonoBehaviour:
   Mode: 0
   InitialSpeed: 8
   BaseIntensity: 1
+  MinLifetime: 1
+  MaxLifetime: 3
   ConeAngle: 45
   LogStatsToConsole: 1
   LogIntervalSeconds: 5
@@ -86,8 +88,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0689cae68528bb64e8dbaa9e5cd23a28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ParticleMesh: {fileID: 289301614986012343, guid: 0e0742b2d40cff3489b4dc13db745e46, type: 3}
-  ParticleMaterial: {fileID: 2100000, guid: e90d9b1339e80af47a65fd8a4aea12be, type: 2}
+  ParticleMesh: {fileID: 289301614986012343, guid: 9e24f9919e805fb49b00e1a679be0e79, type: 3}
+  ParticleMaterial: {fileID: 2100000, guid: a1c8f90f9f726be439cedec50d4552c8, type: 2}
   MaxScale: 5.47
   MinScale: 5.22
 --- !u!114 &1599455357539690140

@@ -841,11 +841,11 @@ PrefabInstance:
     - target: {fileID: 1300836494053448669, guid: 4a47996afeb9a704db1bc10a13df3556, type: 3}
       propertyPath: ParticleMesh
       value: 
-      objectReference: {fileID: 289301614986012343, guid: 5e9d1b06e5d7908499f1c7d99914ee80, type: 3}
+      objectReference: {fileID: 289301614986012343, guid: b3959348164b7744aa0cb722391b1dd8, type: 3}
     - target: {fileID: 1300836494053448669, guid: 4a47996afeb9a704db1bc10a13df3556, type: 3}
       propertyPath: ParticleMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: e3fde3a3986d87c469b07f89c04ef368, type: 2}
+      objectReference: {fileID: 2100000, guid: e9b31fd24a76d7e40a4dd25668b65c86, type: 2}
     - target: {fileID: 2317179871545914875, guid: 4a47996afeb9a704db1bc10a13df3556, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4

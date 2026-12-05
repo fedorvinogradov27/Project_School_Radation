@@ -156,7 +156,7 @@ namespace RadiationSim.UI
                 _gpuTimeMs = (float)_frameTimings[0].gpuFrameTime;
 
             if (TextCpuGpu != null)
-                TextCpuGpu.text = $"CPU (ядро): {Runner.StepTimeMs:F2} ms\nGPU: {_gpuTimeMs:F2} ms";
+                TextCpuGpu.text = $"CPU (ядро): {Runner.StepTimeMs:F2} ms\n \n GPU: {_gpuTimeMs:F2} ms";
 
             // 3. „астицы
             if (TextParticles != null)

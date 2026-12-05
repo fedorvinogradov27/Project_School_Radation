@@ -77,7 +77,7 @@ PrefabInstance:
       addedObject: {fileID: 6663671154866591091}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8e4f95d469b50714f84fcce53b22e6a9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2263304124455523296}
+      addedObject: {fileID: -7780015191928371298}
   m_SourcePrefab: {fileID: 100100000, guid: 8e4f95d469b50714f84fcce53b22e6a9, type: 3}
 --- !u!1 &3684502353555029380 stripped
 GameObject:
@@ -96,15 +96,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b81b8a2441600b4abb94a58745dc726, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _physicsCollider: {fileID: 0}
   _outlineColor: {r: 1, g: 0.55, b: 0, a: 1}
   _outlineWidth: 1
   _outlineMode: 0
   IsEnabled: 1
-  OutlineObject: {fileID: 0}
   _type: 0
   Density: 1.5
   MinIntensity: 0.05
-  SlowdownCoefficient: 2
+  SlowdownCoefficient: 5
+  MagneticRadius: 3
   MagneticStrength: 10
   MagneticAxis: {x: 0, y: 1, z: 0}
   DosimeterMaxDose: 100
@@ -113,8 +114,9 @@ MonoBehaviour:
   RodCriticalDose: 50
   RodHasDecay: 0
   RodDecaySpeed: 1
---- !u!65 &2263304124455523296
-BoxCollider:
+  _colorTargetRenderer: {fileID: 0}
+--- !u!64 &-7780015191928371298
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -131,6 +133,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.35, y: 0.35, z: 0.45}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3871053523367571773, guid: 8e4f95d469b50714f84fcce53b22e6a9, type: 3}

@@ -130,11 +130,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b81b8a2441600b4abb94a58745dc726, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _physicsCollider: {fileID: 0}
   _outlineColor: {r: 1, g: 0.55, b: 0, a: 1}
   _outlineWidth: 1
   _outlineMode: 0
   IsEnabled: 1
-  _type: 4
+  _type: 6
   Density: 1.5
   MinIntensity: 0.05
   SlowdownCoefficient: 2
@@ -147,6 +148,7 @@ MonoBehaviour:
   RodCriticalDose: 50
   RodHasDecay: 0
   RodDecaySpeed: 1
+  _colorTargetRenderer: {fileID: 0}
 --- !u!65 &659682930088205399
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -27,6 +27,7 @@ namespace RadiationSim.Interaction
 
         private void Update()
         {
+            _cam = Camera.main;
             if (_cam == null) return;
             // 1. Выделение и начало перетаскивания
             if (Input.GetMouseButtonDown(0))

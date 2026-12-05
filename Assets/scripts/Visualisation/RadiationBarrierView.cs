@@ -28,7 +28,7 @@ namespace RadiationSim.Visuals
         public float MinIntensity = 0.05f;
 
         [Header("Параметры: Замедлитель (Gas)")]
-        [Range(0.1f, 10f)] public float SlowdownCoefficient = 2f;
+        [Range(5f, 30f)] public float SlowdownCoefficient = 2f;
 
         [Header("Параметры: Электромагнит")]
         public float MagneticRadius = 3f;
