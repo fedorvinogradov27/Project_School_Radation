@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 64283050b2523ce44be489bee229fe25, type: 2}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -184,11 +184,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
---- !u!20 &269091248 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 3483514450292172251, guid: 5e64cdbbf61a5c347a365e4a1bc78ad4, type: 3}
-  m_PrefabInstance: {fileID: 814648374}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,11 +370,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 729831124}
   m_SourcePrefab: {fileID: 100100000, guid: b68db9540fe717b40b9bba65c75a84d0, type: 3}
---- !u!20 &711924105 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 9076544794666683856, guid: 5e64cdbbf61a5c347a365e4a1bc78ad4, type: 3}
-  m_PrefabInstance: {fileID: 814648374}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &729831118 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3684502353555029380, guid: b68db9540fe717b40b9bba65c75a84d0, type: 3}
@@ -685,11 +675,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 773ff39c005349a458568d0514dbcbaa, type: 3}
---- !u!20 &1174182959 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 1685247271444369513, guid: 5e64cdbbf61a5c347a365e4a1bc78ad4, type: 3}
-  m_PrefabInstance: {fileID: 814648374}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1650749329 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3055565465776545380, guid: 773ff39c005349a458568d0514dbcbaa, type: 3}
@@ -1203,18 +1188,6 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1788423531902134046, guid: e23429ad8d850b946b6cdcc4ced3084f, type: 3}
-      propertyPath: '_cameras.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1174182959}
-    - target: {fileID: 1788423531902134046, guid: e23429ad8d850b946b6cdcc4ced3084f, type: 3}
-      propertyPath: '_cameras.Array.data[1]'
-      value: 
-      objectReference: {fileID: 711924105}
-    - target: {fileID: 1788423531902134046, guid: e23429ad8d850b946b6cdcc4ced3084f, type: 3}
-      propertyPath: '_cameras.Array.data[2]'
-      value: 
-      objectReference: {fileID: 269091248}
     - target: {fileID: 1915761319127871702, guid: e23429ad8d850b946b6cdcc4ced3084f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
