@@ -2037,8 +2037,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -3.2363052, y: -0.4999981}
-  m_SizeDelta: {x: -43.5274, y: -13}
+  m_AnchoredPosition: {x: -10.7182, y: -0.4999981}
+  m_SizeDelta: {x: -58.4913, y: -13}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &90225038562206029
 CanvasRenderer:
@@ -2095,12 +2095,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 15.5
+  m_fontSizeBase: 16
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 0
+  m_fontSizeMax: 18
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -4247,10 +4247,10 @@ RectTransform:
   - {fileID: 2040582740205128465}
   m_Father: {fileID: 2126182171704717654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 570.5847, y: 501.99655}
-  m_SizeDelta: {x: -1141.1523, y: -1003.9932}
+  m_AnchoredPosition: {x: -289.51483, y: -69.79901}
+  m_SizeDelta: {x: 579.0479, y: 139.598}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3750248160963570552
 CanvasRenderer:
@@ -5146,6 +5146,9 @@ MonoBehaviour:
   TxtPausePlay: {fileID: 0}
   SliderSpeed: {fileID: 2214324195066115559}
   BtnRestart: {fileID: 5520740529118780344}
+  ImgPausePlay: {fileID: 8515817400551740798}
+  SpritePlay: {fileID: 21300000, guid: 65eff206fc3a4d24b94d0f8bb0572f34, type: 3}
+  SpritePause: {fileID: 21300000, guid: 796831bf978a7834da8a5a3c56b9818c, type: 3}
   DropdownMode: {fileID: 8568659111706341333}
   SliderIntensity: {fileID: 1182920081429661836}
   SliderSpawnRate: {fileID: 4593086556909819813}
@@ -5553,7 +5556,7 @@ GameObject:
   - component: {fileID: 6960329974233926534}
   - component: {fileID: 1958893156020104465}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Button_play_pause
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8366,8 +8369,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -3.2363052, y: -0.4999981}
-  m_SizeDelta: {x: -43.5274, y: -13}
+  m_AnchoredPosition: {x: -8.6563, y: -0.4999981}
+  m_SizeDelta: {x: -54.367, y: -13}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4812154912647005304
 CanvasRenderer:
@@ -8424,11 +8427,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
+  m_fontSize: 16
   m_fontSizeBase: 12
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 0
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -12165,7 +12168,6 @@ GameObject:
   - component: {fileID: 5780937214727279095}
   - component: {fileID: 8735007827820705702}
   - component: {fileID: 1194197246334064773}
-  - component: {fileID: 1892411600281387648}
   - component: {fileID: 8515817400551740798}
   m_Layer: 5
   m_Name: Image
@@ -12245,20 +12247,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1892411600281387648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9026498214364368856}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a15aa66b76619874088c18c7d9358e6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  firstSprite: {fileID: 21300000, guid: 796831bf978a7834da8a5a3c56b9818c, type: 3}
-  secondSprite: {fileID: 21300000, guid: 65eff206fc3a4d24b94d0f8bb0572f34, type: 3}
 --- !u!114 &8515817400551740798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12273,7 +12261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -12281,7 +12269,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 796831bf978a7834da8a5a3c56b9818c, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -12366,7 +12354,7 @@ GameObject:
   - component: {fileID: 5770435754931066311}
   - component: {fileID: 5520740529118780344}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: Button_restart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
