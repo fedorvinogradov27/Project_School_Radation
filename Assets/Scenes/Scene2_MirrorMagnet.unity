@@ -182,7 +182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7613353741123480113, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
       propertyPath: m_Name
-      value: catuska (1)
+      value: Electromagnet_2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -320,7 +320,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3684502353555029380, guid: b68db9540fe717b40b9bba65c75a84d0, type: 3}
       propertyPath: m_Name
-      value: korobka
+      value: Box
       objectReference: {fileID: 0}
     - target: {fileID: 4065109932558296894, guid: b68db9540fe717b40b9bba65c75a84d0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -861,7 +861,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7613353741123480113, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
       propertyPath: m_Name
-      value: catuska (2)
+      value: Electromagnet_3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -876,6 +876,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 850893710547015903, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
+      propertyPath: SlowdownCoefficient
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7125750482907050123, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.0559998
@@ -918,7 +922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7613353741123480113, guid: 0d3cf7ce7792afc4cadd8d28cb6f5afa, type: 3}
       propertyPath: m_Name
-      value: catuska
+      value: Electromagnet_1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

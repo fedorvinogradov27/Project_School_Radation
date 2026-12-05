@@ -11,10 +11,9 @@ namespace RadiationSim.Visuals
         public float Spacing = 2f;
         public float SphereRadius = 0.5f;
 
-
         [Header("Высота стола")]
         [Tooltip("На какой высоте (Y) должны летать дозиметры")]
-        public float TableHeightY = 1f; // Если стол на высоте 1, ставьте 1
+        public float TableHeightY = 1f;
 
         [Header("Префаб дозиметра")]
         [Tooltip("На префабе уже должен висеть RadiationBarrierView с типом 'DosimeterSphere'")]
@@ -30,7 +29,6 @@ namespace RadiationSim.Visuals
 
         private void Update()
         {
-            // Если параметры сетки изменились в инспекторе — пересоздаем
             if (GridWidth != _lastWidth || GridDepth != _lastDepth)
             {
                 RebuildGrid();
@@ -43,23 +41,34 @@ namespace RadiationSim.Visuals
             _lastDepth = GridDepth;
 
             // Удаляем старую сетку
-            foreach (var obj in _spawnedObjects) Destroy(obj);
+            foreach (var obj in _spawnedObjects)
+            {
+                if (obj != null) Destroy(obj);
+            }
             _spawnedObjects.Clear();
 
-            if (DosimeterPrefab == null) return;
+            if (DosimeterPrefab == null || GridWidth <= 0 || GridDepth <= 0) return;
 
             Vector3 offset = new Vector3((GridWidth - 1) * Spacing * 0.5f, 0, (GridDepth - 1) * Spacing * 0.5f);
+
+            int counter = 1; // <--- ДОБАВЛЕН СЧЕТЧИК
 
             for (int x = 0; x < GridWidth; x++)
             {
                 for (int z = 0; z < GridDepth; z++)
                 {
-                    Vector3 pos = transform.position + new Vector3(x * Spacing, 0, z * Spacing) - offset;
+                    Vector3 pos = transform.position + new Vector3(x * Spacing, TableHeightY, z * Spacing) - offset;
 
-                    // Просто создаем префаб. Всю работу с ядром и покраску сделает RadiationBarrierView!
                     GameObject go = Instantiate(DosimeterPrefab, pos, Quaternion.identity, transform);
-                    go.transform.rotation = Quaternion.Euler(270f, 0f, 0f);
 
+                    // <--- ПЕРЕИМЕНОВЫВАЕМ ОБЪЕКТ --->
+                    // Формат "D2" делает так, чтобы числа были двузначными (01, 02, ... 10, 11). 
+                    // Это нужно, чтобы в Hierarchy они не сортировались как 1, 10, 2, 3...
+                    go.name = $"indicator_{counter:D2}";
+                    counter++;
+                    // ---------------------------------
+
+                    go.transform.rotation = Quaternion.Euler(270f, 0f, 0f);
 
                     _spawnedObjects.Add(go);
                 }

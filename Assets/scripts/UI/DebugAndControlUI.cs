@@ -9,6 +9,9 @@ namespace RadiationSim.UI
 {
     public class DebugAndControlUI : MonoBehaviour
     {
+        [SerializeField] 
+        private Button _quitButton;
+
         [Header("Глобальные ссылки")]
         public SimulationRunner Runner;
         public SceneSwitcherUI SceneSwitcher;
@@ -229,7 +232,10 @@ namespace RadiationSim.UI
                     break;
             }
         }
-
+        public void QuitApplication()
+        {
+            Application.Quit();
+        }
         private void SyncUIWithSimulation()
         {
             if (Runner != null)

@@ -562,7 +562,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5849593816881890490, guid: 01a71eee5b6843347b76fe9fb2967db8, type: 3}
       propertyPath: m_Name
-      value: stershen
+      value: Rod
       objectReference: {fileID: 0}
     - target: {fileID: 5990862603753790337, guid: 01a71eee5b6843347b76fe9fb2967db8, type: 3}
       propertyPath: SlowdownCoefficient
@@ -621,6 +621,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2721115861616846349, guid: d1e994268e1ee824db48ae2c86fbfb72, type: 3}
+      propertyPath: SlowdownCoefficient
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2792339713905749133, guid: d1e994268e1ee824db48ae2c86fbfb72, type: 3}
       propertyPath: m_LocalPosition.x
       value: 171.46002
@@ -828,7 +832,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2487690381129386550, guid: 7b76e4ba2d83c2d4799e10d7badd1c04, type: 3}
       propertyPath: m_Name
-      value: Gaz
+      value: Gas box
       objectReference: {fileID: 0}
     - target: {fileID: 3012307354527977612, guid: 7b76e4ba2d83c2d4799e10d7badd1c04, type: 3}
       propertyPath: m_LocalScale.x
