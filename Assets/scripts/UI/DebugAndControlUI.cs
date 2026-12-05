@@ -59,7 +59,6 @@ namespace RadiationSim.UI
 
         private void Start()
         {
-            // Автопоиск SceneSwitcherUI на этом же Canvas, если забыли перетащить в инспекторе
             if (SceneSwitcher == null)
                 SceneSwitcher = GetComponentInChildren<SceneSwitcherUI>();
 
@@ -73,11 +72,9 @@ namespace RadiationSim.UI
             if (SliderSpawnRate != null) SliderSpawnRate.onValueChanged.AddListener(v => { if (Runner != null) Runner.SpawnRate = (int)v; });
             if (SliderIntensity != null) SliderIntensity.onValueChanged.AddListener(v => { if (Runner != null) Runner.BaseIntensity = v; });
 
-            // ДОБАВЛЕНА ПОДПИСКА ДЛЯ УГЛА КОНУСА
             if (SliderConeAngle != null)
                 SliderConeAngle.onValueChanged.AddListener(v => { if (Runner != null) Runner.ConeAngle = v; });
 
-            // Подписки контекстной панели (один раз в Start, без накопления дублей)
             if (SliderObjSize != null)
                 SliderObjSize.onValueChanged.AddListener(v =>
                 {
@@ -113,8 +110,8 @@ namespace RadiationSim.UI
                     if (GridManager != null)
                     {
                         GridManager.GridWidth = (int)v;
-                        GridManager.GridDepth = (int)v; // Меняем сразу и ширину, и глубину
-                        GridManager.RebuildGrid();      // Принудительно перестраиваем
+                        GridManager.GridDepth = (int)v; 
+                        GridManager.RebuildGrid();      
                     }
                 });
 
@@ -150,13 +147,11 @@ namespace RadiationSim.UI
         {
             if (Runner == null) return;
 
-            // 1. FPS (сглаженный)
             if (Time.unscaledDeltaTime > 0f)
                 _fps = Mathf.Lerp(_fps, 1f / Time.unscaledDeltaTime, Time.unscaledDeltaTime * 5f);
 
             if (TextFps != null) TextFps.text = $"FPS: {Mathf.RoundToInt(_fps)}";
 
-            // 2. CPU/GPU Время
             FrameTimingManager.CaptureFrameTimings();
             if (FrameTimingManager.GetLatestTimings(1, _frameTimings) > 0)
                 _gpuTimeMs = (float)_frameTimings[0].gpuFrameTime;
@@ -164,11 +159,9 @@ namespace RadiationSim.UI
             if (TextCpuGpu != null)
                 TextCpuGpu.text = $"CPU (Ядро): {Runner.StepTimeMs:F2} ms\n \n GPU: {_gpuTimeMs:F2} ms";
 
-            // 3. Частицы
             if (TextParticles != null)
                 TextParticles.text = $"Частиц: {Runner.ActiveParticles}";
 
-            // 4. Синхронизация размера выделенного объекта
             if (_selectedBarrier != null && SliderObjSize != null)
                 SliderObjSize.SetValueWithoutNotify(_selectedBarrier.transform.localScale.x);
         }
@@ -249,7 +242,6 @@ namespace RadiationSim.UI
                 if (SliderSpawnRate != null)
                     SliderSpawnRate.SetValueWithoutNotify(Runner.SpawnRate);
 
-                // ДОБАВЛЕНА СИНХРОНИЗАЦИЯ УГЛА
                 if (SliderConeAngle != null)
                     SliderConeAngle.SetValueWithoutNotify(Runner.ConeAngle);
 

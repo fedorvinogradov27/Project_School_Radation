@@ -1,8 +1,6 @@
 namespace RadiationSim.Core
 {
-    /// <summary>
-    /// —нимок статистики, передаваемый через событие. Readonly struct Ч ноль аллокаций.
-    /// </summary>
+
     public readonly struct SimulationStats
     {
         public readonly int ActiveParticles;

@@ -20,7 +20,7 @@ namespace RadiationSim.Visuals
         public float MaxLifetime = 3f;
 
         [Tooltip("Угол конуса в градусах (используется только в режиме Cone)")]
-        public float ConeAngle = 45f; // <--- ДОБАВЛЕНО ПОЛЕ
+        public float ConeAngle = 45f; 
 
         [Header("Отладка (Статистика)")]
         public bool LogStatsToConsole = true;
@@ -28,13 +28,11 @@ namespace RadiationSim.Visuals
 
         public SimulationCore Core { get; private set; }
 
-        // Для дебаг-панели (UI)
         public float StepTimeMs { get; private set; }
         public int ActiveParticles => Core?.ActiveParticleCount ?? 0;
 
         private EmitterConfig _primaryEmitter;
 
-        // Переменные для сбора статистики
         private float _logTimer = 0f;
         private float _accumulatedStepMs = 0f;
         private int _stepCount = 0;
@@ -55,7 +53,7 @@ namespace RadiationSim.Visuals
                 MinLifetime = MinLifetime,
                 MaxLifetime = Mathf.Max(MinLifetime, MaxLifetime),  
                 BaseIntensity = BaseIntensity,
-                ConeAngleDegrees = ConeAngle // <--- ДОБАВЛЕНО
+                ConeAngleDegrees = ConeAngle 
             };
 
             Core.SetPrimaryEmitter(_primaryEmitter);
@@ -80,10 +78,9 @@ namespace RadiationSim.Visuals
                 _primaryEmitter.MaxLifetime = Mathf.Max(MinLifetime, MaxLifetime);
                 _primaryEmitter.InitialSpeed = InitialSpeed;
                 _primaryEmitter.BaseIntensity = BaseIntensity;
-                _primaryEmitter.ConeAngleDegrees = ConeAngle; // <--- СИНХРОНИЗАЦИЯ
+                _primaryEmitter.ConeAngleDegrees = ConeAngle;
             }
 
-            // Замеряем время выполнения шага симуляции (CPU ms)
             var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
             Core.Step(Time.deltaTime);
@@ -91,7 +88,6 @@ namespace RadiationSim.Visuals
             stopwatch.Stop();
             StepTimeMs = (float)stopwatch.Elapsed.TotalMilliseconds;
 
-            // --- Вывод статистики в консоль ---
             if (LogStatsToConsole)
             {
                 _logTimer += Time.unscaledDeltaTime;
@@ -124,7 +120,6 @@ namespace RadiationSim.Visuals
             Core?.UnregisterInteractable(obj);
         }
 
-        // Визуальная подсказка в редакторе: точка спавна и направление луча
         private void OnDrawGizmos()
         {
             Transform origin = MuzzlePoint != null ? MuzzlePoint : transform;

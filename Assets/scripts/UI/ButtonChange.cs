@@ -13,14 +13,13 @@ public class ButtonChange : MonoBehaviour
     private void Awake()
     {
         _button = GetComponent<Button>();
-        // Сразу ставим первую картинку при старте
         if (firstSprite != null)
             _button.image.sprite = firstSprite;
     }
 
     public void ToggleSprite()
     {
-        _isSecondActive = !_isSecondActive; // Меняем состояние на противоположное
+        _isSecondActive = !_isSecondActive; 
         _button.image.sprite = _isSecondActive ? secondSprite : firstSprite;
     }
 }

@@ -11,8 +11,8 @@ namespace RadiationSim.UI
         [Serializable]
         public struct SceneEntry
         {
-            public string DisplayName; // Название, которое увидит пользователь в Dropdown
-            public string SceneName;   // Точное имя файла .unity без расширения
+            public string DisplayName;
+            public string SceneName;   
         }
 
         [Header("UI")]
@@ -66,7 +66,7 @@ namespace RadiationSim.UI
             {
                 _lastSelectedIndex = index;
                 _sceneDropdown.SetValueWithoutNotify(index);
-                _sceneDropdown.RefreshShownValue(); // <-- обновляет видимый текст на кнопке
+                _sceneDropdown.RefreshShownValue(); 
             }
         }
 
@@ -81,7 +81,6 @@ namespace RadiationSim.UI
             SceneManager.LoadScene(targetScene);
         }
 
-        /// <summary>Можно привязать к кнопке «Перезагрузка симуляции» в UI.</summary>
         public void ReloadCurrentScene()
         {
             Time.timeScale = 1f;

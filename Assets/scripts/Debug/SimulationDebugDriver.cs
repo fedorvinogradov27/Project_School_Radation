@@ -10,13 +10,12 @@ public class SimulationDebugDriver : MonoBehaviour
     [Range(100, 5000)] public int SpawnRate = 1000;
 
     [Header("Визуализация")]
-    public float ParticleSize = 0.1f; // Увеличили размер
+    public float ParticleSize = 0.1f; 
 
     private SimulationCore _core;
     private EmitterConfig _primaryEmitter;
     private List<IRadiationInteractable> _allBarriers = new List<IRadiationInteractable>();
 
-    // Чтобы не спамить в консоль
     private bool _rodCriticalLogged = false;
 
     void Awake()
@@ -40,7 +39,6 @@ public class SimulationDebugDriver : MonoBehaviour
 
     private void SetupBarriers()
     {
-        // 1. Глухая преграда (Opaque)
         var opaqueWall = new OpaqueBarrier
         {
             Position = new Vector3(6, 0, 0),
@@ -49,17 +47,15 @@ public class SimulationDebugDriver : MonoBehaviour
         };
         Register(opaqueWall);
 
-        // 2. Бетон (Attenuation) - теперь Density = 1.0, чтобы часть частиц пролетала
         var concrete = new AttenuationBarrier
         {
             Position = new Vector3(-6, 0, 0),
             Scale = new Vector3(2, 6, 6),
             Rotation = Quaternion.identity,
-            Density = 1f // Уменьшили плотность
+            Density = 1f 
         };
         Register(concrete);
 
-        // 3. Зеркало (Reflective)
         var mirror = new ReflectiveMirror
         {
             Position = new Vector3(0, 0, 6),
@@ -68,7 +64,6 @@ public class SimulationDebugDriver : MonoBehaviour
         };
         Register(mirror);
 
-        // 4. Замедлитель (Gas)
         var gas = new GasModerator
         {
             Position = new Vector3(0, -5, 0),
@@ -78,7 +73,6 @@ public class SimulationDebugDriver : MonoBehaviour
         };
         Register(gas);
 
-        // 5. Магнит (Electromagnet)
         var magnet = new Electromagnet
         {
             Position = new Vector3(0, 5, 0),
@@ -88,7 +82,6 @@ public class SimulationDebugDriver : MonoBehaviour
         };
         Register(magnet);
 
-        // 6. Дозиметр (Dosimeter)
         var dosimeter = new DosimeterSphere
         {
             Position = new Vector3(3, 3, 3),
@@ -97,12 +90,11 @@ public class SimulationDebugDriver : MonoBehaviour
         };
         Register(dosimeter);
 
-        // 7. Графитовый стержень (Secondary Emitter)
         var rod = new SecondaryEmitterRod
         {
             Position = new Vector3(-3, -3, -3),
             Scale = new Vector3(0.5f, 5, 0.5f),
-            CriticalDose = 30f // Уменьшили, чтобы быстрее сработал
+            CriticalDose = 30f 
         };
         rod.Initialize(_core);
         Register(rod);
@@ -142,7 +134,6 @@ public class SimulationDebugDriver : MonoBehaviour
     {
         if (_core == null) return;
 
-        // 1. Рисуем частицы (ЯРКО-ЗЕЛЕНЫЕ, БЕЗ ПРОЗРАЧНОСТИ)
         var buf = _core.ParticleBuffer;
         Gizmos.color = Color.green;
         for (int i = 0; i < buf.Length; i++)
@@ -151,7 +142,6 @@ public class SimulationDebugDriver : MonoBehaviour
             Gizmos.DrawSphere(buf[i].Position, ParticleSize);
         }
 
-        // 2. Рисуем преграды
         foreach (var barrier in _allBarriers)
         {
             if (barrier is Electromagnet)
@@ -169,7 +159,6 @@ public class SimulationDebugDriver : MonoBehaviour
                 Gizmos.color = rod.IsCritical ? Color.red : Color.gray;
                 DrawOBB(rod.Position, rod.Rotation, rod.Scale);
 
-                // Если стержень критический, нарисуем вокруг него сферу, чтобы заметить
                 if (rod.IsCritical)
                 {
                     Gizmos.color = new Color(1f, 0f, 0f, 0.2f);

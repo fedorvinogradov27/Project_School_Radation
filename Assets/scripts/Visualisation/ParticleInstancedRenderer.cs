@@ -7,16 +7,15 @@ namespace RadiationSim.Visuals
     public class ParticleInstancedRenderer : MonoBehaviour
     {
         [Header("Настройки рендера")]
-        public Mesh ParticleMesh; // Сюда кидаем низкополигональный икосаэдр
-        public Material ParticleMaterial; // Материал с галочкой GPU Instancing
+        public Mesh ParticleMesh; 
+        public Material ParticleMaterial;
 
         [Header("Визуальные параметры")]
-        public float MaxScale = 0.15f; // Размер в центре
-        public float MinScale = 0.02f; // Размер на краю
+        public float MaxScale = 0.15f; 
+        public float MinScale = 0.02f; 
 
         private SimulationRunner _runner;
 
-        // Буферы, создаваемые ОДИН РАЗ (до 1023 штук для одного батча)
         private const int BatchSize = 1023;
         private readonly Matrix4x4[] _matrices = new Matrix4x4[BatchSize];
         private readonly Vector4[] _colors = new Vector4[BatchSize];
@@ -41,15 +40,11 @@ namespace RadiationSim.Visuals
 
                 RadiationParticle p = buffer[i];
 
-                // Масштаб зависит от интенсивности
                 float t = Mathf.Clamp01(p.Intensity);
                 float scale = Mathf.Lerp(MinScale, MaxScale, t);
 
-                // Цвет: Черепаший (Cherenkov) голубой. 
-                // При потере интенсивности уходим в темно-синий.
                 Color color = Color.Lerp(new Color(0.1f, 0.2f, 0.8f, 1f), new Color(0.2f, 1f, 1f, 1f), t);
 
-                // HDR-эффект для ярких частиц
                 if (t > 0.8f) color *= 2f;
 
                 _matrices[count] = Matrix4x4.TRS(p.Position, Quaternion.identity, Vector3.one * scale);
@@ -57,7 +52,6 @@ namespace RadiationSim.Visuals
 
                 count++;
 
-                // Если набрали батч (1023) — рисуем и сбрасываем счетчик
                 if (count == BatchSize)
                 {
                     RenderBatch(count);
@@ -65,7 +59,6 @@ namespace RadiationSim.Visuals
                 }
             }
 
-            // Рисуем остатки, если они есть
             if (count > 0)
             {
                 RenderBatch(count);

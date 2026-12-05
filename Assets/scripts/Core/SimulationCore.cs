@@ -10,20 +10,17 @@ namespace RadiationSim.Core
         public const int MaxParticles = 15000;
         private const int ChunkSize = 512;
 
-        // ----- Пул частиц -----
         private readonly RadiationParticle[] _particles;
         private readonly int[] _freeIndices;
         private int _freeCount;
         private int _activeCount;
 
-        // ----- Внешние сущности -----
         private readonly List<IRadiationInteractable> _interactables;
         private readonly List<EmitterConfig> _secondaryEmitters;
         private readonly object _emitterLock = new object();
         private EmitterConfig _primaryEmitter;
         private bool _pendingStateChanged;
 
-        // Кэш активных преград на один кадр (без аллокаций)
         private struct InteractableCache
         {
             public IRadiationInteractable Obj;
@@ -32,19 +29,15 @@ namespace RadiationSim.Core
         }
         private InteractableCache[] _cachedInteractables = new InteractableCache[64];
 
-        // ----- Детерминированный рандом -----
         private readonly System.Random _random;
 
-        // ----- Состояние -----
         private float _simulatedTime;
         private float _simulationSpeed = 1f;
         private bool _isPaused;
 
-        // ----- События -----
         public event Action<SimulationStats> StatsUpdated;
         public event Action SimulationStateChanged;
 
-        // ----- Публичный read-only доступ для рендера -----
         public RadiationParticle[] ParticleBuffer => _particles;
         public int ActiveParticleCount => _activeCount;
         public float SimulatedTime => _simulatedTime;
@@ -85,9 +78,6 @@ namespace RadiationSim.Core
                 _freeIndices[i] = i;
         }
 
-        // =====================================================================
-        // Управление излучателями
-        // =====================================================================
 
         public void SetPrimaryEmitter(EmitterConfig emitter)
         {
@@ -127,10 +117,6 @@ namespace RadiationSim.Core
             SimulationStateChanged?.Invoke();
         }
 
-        // =====================================================================
-        // Управление преградами
-        // =====================================================================
-
         public void RegisterInteractable(IRadiationInteractable obj)
         {
             if (obj == null || _interactables.Contains(obj)) return;
@@ -151,9 +137,7 @@ namespace RadiationSim.Core
             SimulationStateChanged?.Invoke();
         }
 
-        // =====================================================================
-        // Полный сброс состояния
-        // =====================================================================
+
 
         public void Clear()
         {
@@ -179,9 +163,6 @@ namespace RadiationSim.Core
             SimulationStateChanged?.Invoke();
         }
 
-        // =====================================================================
-        // Основной шаг симуляции (многопоточный)
-        // =====================================================================
 
         public void Step(float deltaTime)
         {
@@ -190,7 +171,6 @@ namespace RadiationSim.Core
             float dt = deltaTime * _simulationSpeed;
             _simulatedTime += dt;
 
-            // --- 1. Спавн (в главном потоке) ---
             if (_primaryEmitter != null)
                 SpawnFromEmitter(_primaryEmitter, dt);
 
@@ -198,7 +178,6 @@ namespace RadiationSim.Core
             for (int i = 0; i < secondaryCount; i++)
                 SpawnFromEmitter(_secondaryEmitters[i], dt);
 
-            // --- 2. Кэшируем активные преграды один раз за кадр ---
             int totalInteractables = _interactables.Count;
             if (_cachedInteractables.Length < totalInteractables)
                 _cachedInteractables = new InteractableCache[totalInteractables * 2];
@@ -213,12 +192,10 @@ namespace RadiationSim.Core
                 {
                     Obj = obj,
                     Position = obj.Position,
-                    // Половина диагонали OBB гарантированно покрывает весь куб/сферу
                     ApproxRadius = obj.Scale.magnitude * 0.5f
                 };
             }
 
-            // --- 3. Параллельное обновление частиц по чанкам ---
             int chunkCount = (MaxParticles + ChunkSize - 1) / ChunkSize;
             Parallel.For(0, chunkCount, chunkIndex =>
             {
@@ -231,7 +208,6 @@ namespace RadiationSim.Core
                     ref RadiationParticle p = ref _particles[i];
                     if (!p.IsActive) continue;
 
-                    // Время жизни
                     p.Lifetime -= dt;
                     if (p.Lifetime <= 0f)
                     {
@@ -244,13 +220,11 @@ namespace RadiationSim.Core
                     Vector3 endPos = startPos + stepVec;
                     p.Position = endPos;
 
-                    // Закон обратных квадратов
                     float distSq = (endPos - p.SourcePosition).sqrMagnitude;
                     p.Intensity = p.InitialIntensity / (1f + distSq);
 
                     if (enabledCount == 0) continue;
 
-                    // Длина шага считается 1 раз на частицу
                     float stepDist = stepVec.magnitude;
 
                     for (int j = 0; j < enabledCount; j++)
@@ -258,7 +232,6 @@ namespace RadiationSim.Core
                         ref InteractableCache cache = ref _cachedInteractables[j];
                         float r = cache.ApproxRadius + stepDist;
 
-                        // Быстрая отсечка по квадрату расстояния
                         Vector3 diff = endPos - cache.Position;
                         if (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z > r * r)
                             continue;
@@ -275,7 +248,6 @@ namespace RadiationSim.Core
                 }
             });
 
-            // --- 4. Быстрый сбор свободных слотов и подсчёт активных частиц (< 0.05 ms) ---
             int activeCount = 0;
             int freeCount = 0;
             for (int i = 0; i < MaxParticles; i++)
@@ -294,7 +266,6 @@ namespace RadiationSim.Core
                 SimulationStateChanged?.Invoke();
             }
 
-            // --- 5. Статистика наружу ---
             Action<SimulationStats> handler = StatsUpdated;
             if (handler != null)
             {
@@ -306,10 +277,6 @@ namespace RadiationSim.Core
                     _simulationSpeed));
             }
         }
-
-        // =====================================================================
-        // Внутренние методы
-        // =====================================================================
 
         private void SpawnFromEmitter(EmitterConfig emitter, float dt)
         {

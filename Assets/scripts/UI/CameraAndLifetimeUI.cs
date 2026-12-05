@@ -8,7 +8,7 @@ namespace RadiationSim.UI
     {
         [Header("1. ѕереключение камер (3 кнопки)")]
         [SerializeField] private RadioButtonBar _cameraBar;
-        [SerializeField] private Camera[] _cameras; // 0 Ч главна€, 1 и 2 Ч дополнительные
+        [SerializeField] private Camera[] _cameras; 
 
         [Header("2. ћакс. врем€ жизни частиц (4 кнопки)")]
         [SerializeField] private RadioButtonBar _lifetimeBar;
@@ -58,14 +58,12 @@ namespace RadiationSim.UI
             if (_runner == null)
                 _runner = FindAnyObjectByType<SimulationRunner>();
 
-            // »значально активна 1-€ камера (индекс 0)
             if (_cameraBar != null && _cameras != null && _cameras.Length > 0)
             {
                 _cameraBar.Select(0, notify: false);
                 SwitchCamera(0);
             }
 
-            // »значально активен пресет времени жизни по умолчанию
             if (_lifetimeBar != null && _maxLifetimePresets != null && _maxLifetimePresets.Length > 0)
             {
                 int idx = Mathf.Clamp(_defaultLifetimeIndex, 0, _maxLifetimePresets.Length - 1);
@@ -85,7 +83,6 @@ namespace RadiationSim.UI
                 bool active = (i == index);
                 _cameras[i].enabled = active;
 
-                // ќтключаем лишние AudioListener, чтобы Unity не спамила предупреждением в консоль
                 var listener = _cameras[i].GetComponent<AudioListener>();
                 if (listener != null)
                     listener.enabled = active;

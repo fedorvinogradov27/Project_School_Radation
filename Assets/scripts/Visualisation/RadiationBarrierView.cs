@@ -45,7 +45,6 @@ namespace RadiationSim.Visuals
         public bool RodHasDecay = false;
         public float RodDecaySpeed = 1f;
 
-        // ---- Внутреннее состояние ----
         private BarrierType _lastType;
         private Renderer _renderer;
         private MaterialPropertyBlock _mpb;
@@ -60,7 +59,7 @@ namespace RadiationSim.Visuals
                 : GetComponentInChildren<Renderer>(); _mpb = new MaterialPropertyBlock();
             _lastType = _type;
 
-            base.Start(); // находит Runner и регистрирует объект в ядре
+            base.Start(); 
         }
 
         protected override IRadiationInteractable CreateCoreObject()
@@ -138,14 +137,13 @@ namespace RadiationSim.Visuals
 
         protected override void Update()
         {
-            // Переключение типа прямо во время Play
             if (_type != _lastType)
             {
                 RebuildCoreObject();
                 _lastType = _type;
             }
 
-            base.Update(); // синхронизация Position, Rotation, Scale, IsEnabled
+            base.Update();
 
             if (CoreObject == null) return;
 
@@ -201,8 +199,7 @@ namespace RadiationSim.Visuals
         {
             if (_renderer == null || _mpb == null) return;
             _renderer.GetPropertyBlock(_mpb);
-            _mpb.SetColor("_BaseColor", c);  // URP
-            // _mpb.SetColor("_Color", c);    // Built-in
+            _mpb.SetColor("_BaseColor", c);  
             _renderer.SetPropertyBlock(_mpb);
         }
 
