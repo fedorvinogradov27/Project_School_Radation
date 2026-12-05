@@ -1,29 +1,26 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(Button))]
 public class ButtonChange : MonoBehaviour
 {
-    [SerializeField] private Image targetImage; // Вложенная картинка-иконка
     [SerializeField] private Sprite firstSprite;
     [SerializeField] private Sprite secondSprite;
 
+    private Button _button;
     private bool _isSecondActive = false;
 
     private void Awake()
     {
-        // Если поле не задано вручную, берем Image с этого же объекта
-        if (targetImage == null)
-            targetImage = GetComponent<Image>();
-
-        if (targetImage != null && firstSprite != null)
-            targetImage.sprite = firstSprite;
+        _button = GetComponent<Button>();
+        // Сразу ставим первую картинку при старте
+        if (firstSprite != null)
+            _button.image.sprite = firstSprite;
     }
 
     public void ToggleSprite()
     {
-        if (targetImage == null) return;
-
-        _isSecondActive = !_isSecondActive;
-        targetImage.sprite = _isSecondActive ? secondSprite : firstSprite;
+        _isSecondActive = !_isSecondActive; // Меняем состояние на противоположное
+        _button.image.sprite = _isSecondActive ? secondSprite : firstSprite;
     }
 }
